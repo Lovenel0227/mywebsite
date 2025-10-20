@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dishcovery | Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    * { box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { margin:0;
+      background: linear-gradient(rgba(255,236,210,0.8), rgba(252,182,159,0.8)), url('{{ url_for("static", filename="images/yeah.jpg") }}') no-repeat center center fixed; background-size:cover;
+    }
+    nav { background: rgba(255,255,255,0.85); display:flex; justify-content:center; padding:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1); border-radius:0 0 20px 20px; }
+    nav a { text-decoration:none; color:#fff; background:linear-gradient(90deg,#f76b1c,#fdbb2d); padding:10px 20px; margin:0 10px; border-radius:30px; font-weight:600; }
+    .hero { text-align:center; color:#333; padding:120px 20px; }
+    .hero h1 { font-size:42px; color:#f76b1c; margin-bottom:15px; }
+    .hero p { font-size:18px; color:#222; max-width:700px; margin:0 auto; background-color: rgba(255,255,255,0.7); padding:20px; border-radius:15px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('explore') }}">Explore Dish</a>
+    <a href="{{ url_for('order_page') }}">Order</a>
+    <a href="{{ url_for('logout') }}">Log Out</a>
+  </nav>
+
+  <div class="hero">
+    <h1>Welcome to Dishcovery</h1>
+    <p>Discover delicious dishes and explore culinary experiences with us. You can also order food if you like it!</p>
+    <p style="margin-top:12px;">Logged in as: <strong>{{ username }}</strong></p>
+  </div>
+</body>
+</html>

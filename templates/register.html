@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dishcovery | Register</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body style="font-family: Poppins, sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; background: linear-gradient(135deg,#ffecd2,#fcb69f);">
+  <div style="background:#fff; padding:30px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.12); width:320px; text-align:center;">
+    <h2>Create account</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div style="color:#b30000;">
+          {% for m in messages %}<div>{{m}}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('register') }}">
+      <input name="username" placeholder="Username" required style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ddd;">
+      <input name="password" type="password" placeholder="Password" required style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ddd;">
+      <button type="submit" style="width:100%;padding:10px;margin-top:8px;background:linear-gradient(90deg,#f76b1c,#fdbb2d);border:none;color:#fff;border-radius:6px;">Register</button>
+    </form>
+    <p style="margin-top:10px;"><a href="{{ url_for('login') }}">Back to login</a></p>
+  </div>
+</body>
+</html>

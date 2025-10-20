@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dishcovery | Explore Dish</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    * { box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { margin:0; background: linear-gradient(135deg,#ffecd2,#fcb69f); }
+    nav { background: rgba(255,255,255,0.85); display:flex; justify-content:center; padding:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1); border-radius:0 0 20px 20px; }
+    nav a { text-decoration:none; color:#fff; background:linear-gradient(90deg,#f76b1c,#fdbb2d); padding:10px 20px; margin:0 10px; border-radius:30px; font-weight:600; }
+    .explore-container { display:flex; flex-direction:column; align-items:center; padding:60px 20px; }
+    .recipe-card { background:#fff; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.15); max-width:850px; width:100%; overflow:hidden; margin-bottom:40px; }
+    .recipe-img { width:60%; height:180px; object-fit:cover; display:block; margin:20px auto; border-radius:15px; }
+    .recipe-content { padding:25px; text-align:center; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('explore') }}">Explore Dish</a>
+    <a href="{{ url_for('order_page') }}">Order</a>
+    <a href="{{ url_for('logout') }}">Log Out</a>
+  </nav>
+
+  <div class="explore-container">
+    <h1 style="color:#f76b1c; margin-bottom:30px;">🍳 Explore Rare & Fancy Dishes</h1>
+
+    <div class="recipe-card">
+      <img src="{{ url_for('static', filename='images/wagyu.jpg') }}" alt="Wagyu Steak" class="recipe-img">
+      <div class="recipe-content">
+        <h2>Wagyu Steak (Japanese Premium Beef)</h2>
+        <p>One of the world’s most luxurious meats, Wagyu steak is known for its buttery flavor and melt-in-your-mouth tenderness.</p>
+        <p>1 Wagyu beef steak (A5 if available)</p>
+        <p>Sea salt and black pepper</p>
+        <p>1 bsp unsalted butter</p>
+        <p>2 cloves garlic, crushed</p>
+        <p>Rosemary (optional)</p>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <img src="{{ url_for('static', filename='images/Tonkotsu.jpg') }}" alt="Ramen Tonkotsu" class="recipe-img">
+      <div class="recipe-content">
+        <h2>Tonkotsu Ramen (Creamy Pork Bone Broth)</h2>
+        <p>A rich, slow-cooked Japanese noodle soup with a creamy pork bone base.</p>
+        <p>2 lbs pork bones</p>
+        <p>1 onion</p>
+        <p>4 cloves garlic</p>
+        <p>1 knob ginger</p>
+        <p>Ramen noodles</p>
+        <p>Chashu pork, egg, green onion (for toppings)</p>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <img src="{{ url_for('static', filename='images/negra.jpg') }}" alt="Paella Negra" class="recipe-img">
+      <div class="recipe-content">
+        <h2>Paella Negra (Spanish Squid Ink Rice)</h2>
+        <p>A luxurious Spanish dish made with squid ink, giving the rice a deep black color and savory ocean flavor.</p>
+        <p>2 cups short-grain rice</p>
+        <p>1 squid, cleaned and sliced</p>
+        <p>1 tbsp squid ink</p>
+        <p>1 onion, chopped</p>
+        <p>2 cloves garlic, minced</p>
+        <p>1 cup seafood stock</p>
+        <p>Olive oil, salt, pepper</p>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dishcovery | Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { margin: 0; background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+    nav {
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 0 0 20px 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(90deg, #f76b1c, #fdbb2d);
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    nav a:hover {
+      background: linear-gradient(90deg, #fdbb2d, #f76b1c);
+    }
+    .menu-container {
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1000px;
+    }
+    .dish-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dish-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .dish-info {
+      padding: 20px;
+    }
+    .price {
+      font-weight: bold;
+      color: #f76b1c;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    button {
+      cursor: pointer;
+      background: #f76b1c;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #fdbb2d;
+      color: #333;
+    }
+    .cart-box {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      max-width: 900px;
+      width: 100%;
+      padding: 40px;
+      text-align: center;
+      margin-top: 50px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #fcb69f;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #fff6f0;
+      color: #f76b1c;
+    }
+    .empty {
+      color: #999;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('explore') }}">Explore Dish</a>
+    <a href="{{ url_for('order_page') }}">Order</a>
+    <a href="{{ url_for('logout') }}">Log Out</a>
+  </nav>
+
+  <div class="menu-container">
+    <h1 style="color: #f76b1c; margin-bottom: 30px;">🍴 Our Menu</h1>
+    <div class="menu-grid">
+      <div class="dish-card">
+        <img src="{{ url_for('static', filename='images/adobo.jpg') }}" alt="Adobo" />
+        <div class="dish-info">
+          <h3>Adobo</h3>
+          <p>Classic Filipino chicken and pork stew in soy sauce and vinegar.</p>
+          <p class="price">₱150</p>
+          <button onclick="addToCart('Adobo', 150)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="{{ url_for('static', filename='images/sinigang.jpg') }}" alt="Sinigang" />
+        <div class="dish-info">
+          <h3>Sinigang</h3>
+          <p>Sour tamarind soup with vegetables and tender pork.</p>
+          <p class="price">₱160</p>
+          <button onclick="addToCart('Sinigang', 160)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="{{ url_for('static', filename='images/kare_kare.jpg') }}" alt="Kare-Kare" />
+        <div class="dish-info">
+          <h3>Kare-Kare</h3>
+          <p>Peanut-based oxtail stew served with bagoong (shrimp paste).</p>
+          <p class="price">₱180</p>
+          <button onclick="addToCart('Kare-Kare', 180)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="{{ url_for('static', filename='images/Lechon.jpg') }}" alt="Lechon" />
+        <div class="dish-info">
+          <h3>Lechon</h3>
+          <p>Crispy roasted pork belly with savory herbs and spices.</p>
+          <p class="price">₱200</p>
+          <button onclick="addToCart('Lechon', 200)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img src="{{ url_for('static', filename='images/halo_halo.jpg') }}" alt="Halo-Halo" />
+        <div class="dish-info">
+          <h3>Halo-Halo</h3>
+          <p>Refreshing Filipino dessert with shaved ice, milk, and sweet mix-ins.</p>
+          <p class="price">₱120</p>
+          <button onclick="addToCart('Halo-Halo', 120)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-box">
+      <h2>Your Cart</h2>
+      <table id="cartTable">
+        <thead>
+          <tr>
+            <th>Dish</th>
+            <th>Quantity</th>
+            <th>Price (₱)</th>
+            <th>Total (₱)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody">
+          <tr>
+            <td colspan="5" class="empty">Your cart is empty.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="cartTotal" style="color: #f76b1c;">Total: ₱0</h3>
+      <button onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function updateCart() {
+      const cartBody = document.getElementById("cartBody");
+      const cartTotal = document.getElementById("cartTotal");
+      cartBody.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = `<tr><td colspan="5" class="empty">Your cart is empty.</td></tr>`;
+        cartTotal.textContent = "Total: ₱0";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        const row = `
+          <tr>
+            <td>${item.dish}</td>
+            <td>${item.quantity}</td>
+            <td>₱${item.price}</td>
+            <td>₱${subtotal}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+          </tr>
+        `;
+        cartBody.innerHTML += row;
+      });
+
+      cartTotal.textContent = "Total: ₱" + total;
+    }
+
+    function addToCart(dish, price) {
+      const existing = cart.find((item) => item.dish === dish);
+      if (existing) existing.quantity++;
+      else cart.push({ dish, price, quantity: 1 });
+      updateCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    async function placeOrder() {
+      if (cart.length === 0) {
+        alert("Your cart is empty! Please add items first.");
+        return;
+      }
+
+      try {
+        const resp = await fetch("{{ url_for('checkout') }}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ cart }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          alert(
+            "Order placed! Order ID: " +
+              data.order_id +
+              "\nThank you for ordering with Dishcovery! 🍽️"
+          );
+          cart = [];
+          updateCart();
+        } else {
+          alert("Failed to place order: " + (data.message || "Unknown error"));
+        }
+      } catch (err) {
+        alert("Network/server error: " + err);
+      }
+    }
+
+    updateCart();
+  </script>
+</body>
+</html>
